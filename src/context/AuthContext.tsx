@@ -198,7 +198,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const signUp = async (form: {
+    const signUp = async (form: {
     firstName: string;
     lastName: string;
     email: string;
@@ -207,7 +207,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }) => {
     await apiFetch('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ email: form.email, password: form.password }),
+      body: JSON.stringify({
+        email: form.email,
+        password: form.password,
+        first_name: form.firstName,
+        last_name: form.lastName,
+        phone: form.phone || '',
+      }),
     });
 
     const tokens = await apiFetch<{ access_token: string; refresh_token: string; expires_at: string }>('/auth/login', {
@@ -221,6 +227,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       phone: form.phone,
     });
   };
+
 
   const refreshAccount = async () => {
     if (!accessToken || !user) return;
